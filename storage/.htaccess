@@ -1,0 +1,10 @@
+# storage/ klasöründeki JSON kayıt dosyası web üzerinden açılamaz.
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+# Apache 2.2 (eski sürümler)
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

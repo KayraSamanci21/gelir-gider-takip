@@ -1,0 +1,14 @@
+# Kullanıcı verileri ve oturumlar asla depoya eklenmez
+storage/*
+!storage/.htaccess
+
+# Kilit ve geçici dosyalar
+*.lock
+*.tmp
+
+# Editör / işletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
