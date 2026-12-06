@@ -1,0 +1,24 @@
+# Kişisel Gelir-Gider Takip - Apache ayarları
+
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+# Klasör içeriklerinin listelenmesini kapat
+Options -Indexes
+
+# Gizli/yardımcı dosyalara (.htaccess, .json.lock, .tmp, .md vb.) doğrudan erişimi engelle
+<FilesMatch "(^\.|\.(lock|tmp|json|md|log|ini)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
