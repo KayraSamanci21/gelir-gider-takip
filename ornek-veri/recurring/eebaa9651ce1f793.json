@@ -1,0 +1,19 @@
+{
+    "version": 1,
+    "items": [
+        {
+            "id": "97c6758cc234e48d",
+            "type": "expense",
+            "name": "Ev kirası",
+            "amount_cents": 750000,
+            "category": "Kira",
+            "next_due_date": "2027-01-02",
+            "day_of_month": 2,
+            "active": true,
+            "last_generated_date": null,
+            "generated_count": 0,
+            "created_at": "2026-12-13T19:07:51+03:00",
+            "updated_at": "2026-12-13T19:07:51+03:00"
+        }
+    ]
+}

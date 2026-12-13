@@ -1,0 +1,13 @@
+{
+    "version": 1,
+    "users": [
+        {
+            "id": "eebaa9651ce1f793",
+            "username": "demo",
+            "name": "Deneme Kullanıcı",
+            "password_hash": "$2y$10$ySb0awkxN5eFx5nr6D.Muu8D4sJGyWdjTChRUg8/3kqGWJ8Rm9BYK",
+            "created_at": "2026-12-13T19:07:49+03:00",
+            "last_login_at": null
+        }
+    ]
+}

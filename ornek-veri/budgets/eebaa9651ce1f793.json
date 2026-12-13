@@ -1,0 +1,21 @@
+{
+    "version": 1,
+    "budgets": [
+        {
+            "id": "a46a5d8a63dfb076",
+            "month": "2026-12",
+            "category": "Market",
+            "limit_cents": 450000,
+            "created_at": "2026-12-13T19:07:51+03:00",
+            "updated_at": "2026-12-13T19:07:51+03:00"
+        },
+        {
+            "id": "ca06bc5a5034cfbe",
+            "month": "2026-12",
+            "category": "Eğlence",
+            "limit_cents": 80000,
+            "created_at": "2026-12-13T19:07:51+03:00",
+            "updated_at": "2026-12-13T19:07:51+03:00"
+        }
+    ]
+}

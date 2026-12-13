@@ -39,6 +39,7 @@ gelir-gider-takip/
 ├── account.php             Hesap ve veriler sayfası (şifre, kategoriler, yedekleme, hesabı silme)
 ├── .htaccess               Dizin listelemeyi kapatır, gizli/yardımcı dosyaları engeller
 ├── README.md               Bu dosya
+├── ornek-veri/             Deneme hesabı ve sentetik örnek veriler (storage/ içine kopyalanır, web erişimi kapalı)
 ├── api/
 │   ├── records.php         Kayıtlar: listeleme (GET), ekleme/düzenleme/silme (POST)
 │   ├── budgets.php         Kategori bütçe limitleri
@@ -104,6 +105,7 @@ gelir-gider-takip/
    `http://localhost/gelir-gider-takip/`
    - İlk açılışta **"İlk hesabını oluştur"** ekranı gelir. Adınızı, kullanıcı adınızı ve şifrenizi girip hesabınızı oluşturun; otomatik olarak panele giriş yaparsınız.
    - Başka bir kişi kendi hesabını açmak için giriş ekranındaki **Hesap oluştur** bağlantısını kullanır.
+   - Hazır verilerle denemek için hesap açmadan önce aşağıdaki **Deneme hesabı ve örnek veriler** adımını uygulayın (`demo` / `Demo2026`).
 4. **Klasör izinleri (gerekirse):**
    PHP'nin (Apache'nin) `storage/` klasörüne ve alt klasörlerine yazabilmesi gerekir.
    - **Windows + XAMPP:** Genellikle ek bir ayar gerekmez. "Kayıt klasörüne yazılamıyor" gibi bir mesaj görürseniz `storage` klasörüne sağ tıklayın → *Özellikler* → *Güvenlik* sekmesinden Apache'yi çalıştıran kullanıcıya (çoğunlukla kendi kullanıcınız) **Değiştirme/Yazma** izni verin ve klasörün *Salt okunur* olmadığından emin olun.
@@ -111,6 +113,23 @@ gelir-gider-takip/
      `chmod -R 775 storage` ve gerekirse `sudo chown -R daemon storage` (XAMPP'de Apache genellikle `daemon` kullanıcısıyla çalışır).
 
 > Uygulama klasörünün adını değiştirebilirsiniz (ör. `C:\xampp\htdocs\butcem\`). Arayüz, API adresleri ve oturum çerezi çalışan betiğin konumundan hesaplandığı için ek bir ayar gerekmez; adres `http://localhost/butcem/` olur.
+
+### Deneme hesabı ve örnek veriler
+
+Gerçek kullanıcı verileri GitHub'a yüklenmez (`storage/` klasörü `.gitignore` ile dışarıda bırakılır). Uygulamayı hazır verilerle denemek için depoda **yalnızca bu projeye ait, sentetik** bir deneme hesabı bulunur:
+
+| Kullanıcı adı | Şifre |
+|---|---|
+| `demo` | `Demo2026` |
+
+Kurulum (uygulamada henüz hesap açılmamışken):
+
+1. `ornek-veri` klasöründeki **`users.json`** dosyasını ve **`records`, `budgets`, `goals`, `recurring`** klasörlerini `storage` klasörüne kopyalayın. (`.htaccess` dosyasını kopyalamanıza gerek yoktur; `storage` klasöründe zaten vardır.)
+2. `http://localhost/gelir-gider-takip/` adresini açıp `demo` / `Demo2026` ile giriş yapın.
+
+Örnek veriler: Ekim–Aralık 2026 için maaş, burs, kira, market, fatura, ulaşım gibi 25 gelir/gider kaydı; Aralık 2026 için *Market* (4.500 ₺) ve *Eğlence* (800 ₺) bütçe limitleri (Market limiti %80'i geçtiği için uyarı gösterir); bir birikim hedefi (*Yeni dizüstü bilgisayar*) ve bir tekrarlayan gider (*Ev kirası*, her ayın 2'si). Paneli açtıktan sonra ay seçiciyle **Aralık 2026**'ya gidin.
+
+> **Dikkat:** `storage/users.json` zaten varsa (yani daha önce hesap açıldıysa) bu dosyanın üzerine kopyalamak mevcut hesapları siler. Örnek verileri yalnızca boş bir kurulumda kullanın. Deneme hesabı istenmezse bu adım atlanır; ilk açılışta **"İlk hesabını oluştur"** ekranından yeni bir hesap açılabilir.
 
 ### Önceki sürümden geçiş
 
@@ -229,6 +248,16 @@ Tüm istekler giriş yapılmış bir oturum gerektirir; oturum yoksa **401** dö
 - Mevcut kayıt dosyalarının biçimi değişmedi; tekrarlayan tanımlardan oluşan kayıtlara yalnızca iki ek alan (`recurring_id`, `recurring_date`) eklenir. Eski kayıt, bütçe ve tekrarlayan dosyaları olduğu gibi okunur; yeni alanlar (`type`, `totals`, `settings`) yoksa varsayılanlar kullanılır.
 - Kullanıcı metinleri arayüze `textContent` ile eklenir; HTML olarak yorumlanmaz (XSS'e karşı). PHP çıktıları `htmlspecialchars` ile kaçışlanır.
 - `storage/` ve `app/` klasörleri `.htaccess` ile web erişimine kapalıdır; örneğin `http://localhost/gelir-gider-takip/storage/users.json` adresi **403 Forbidden** döndürür.
+
+## Bilinen eksikler
+
+- **Şifre sıfırlama yok.** Şifre unutulursa yalnızca `storage/users.json` elle düzenlenerek hesap silinebilir (bkz. *Sorun giderme*).
+- **Tek para birimi:** Tüm tutarlar Türk lirası (₺) kabul edilir; döviz desteği yoktur.
+- **Veritabanı yok:** Veriler JSON dosyalarında tutulur. Kişisel kullanım için yeterlidir; çok sayıda eşzamanlı kullanıcı veya on binlerce kayıt için bir veritabanı daha uygun olur.
+- **Tekrarlayan kayıtlar** sunucuda zamanlanmış bir görevle değil, kullanıcı uygulamayı açtığında (Panel yüklenirken) oluşturulur. Uygulama uzun süre açılmazsa kaçırılan kayıtlar bir sonraki açılışta topluca eklenir.
+- **Arama ve gelişmiş filtreler** (tutar/tarih aralığı) sayfa yenilenince sıfırlanır; yalnızca ay, tür ve kategori filtresi hatırlanır.
+- **Otomatik test paketi yok;** özellikler elle ve `curl` istekleriyle denenmiştir.
+- Bildirimler yalnızca uygulama ekranında gösterilir; e-posta veya tarayıcı bildirimi gönderilmez.
 
 ## Sorun giderme
 

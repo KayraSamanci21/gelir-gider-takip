@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "goals": [
+        {
+            "id": "0bf37faee95871bf",
+            "name": "Yeni dizüstü bilgisayar",
+            "target_cents": 3500000,
+            "target_date": "2027-06-30",
+            "initial_cents": 600000,
+            "contributions": [],
+            "created_at": "2026-12-13T19:07:51+03:00",
+            "updated_at": "2026-12-13T19:07:51+03:00"
+        }
+    ]
+}
